@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year, Babe 🤍</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'Georgia', 'serif'],
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        maroon: {
+                            950: '#2b060b',
+                            900: '#3d0911',
+                            800: '#4a0e17',
+                            700: '#6b1420',
+                            600: '#821c2a',
+                        },
+                        cream: {
+                            50: '#fdfaf4',
+                            100: '#f8f0e3',
+                            200: '#efe1c9',
+                        },
+                        gold: {
+                            soft: '#e8cfa0',
+                            deep: '#c59d5f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang merah maron gelap mewah */
+        body {
+            background: radial-gradient(circle at 50% 25%, #6b1420 0%, #4a0e17 45%, #2b060b 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fdfaf4;
+        }
+
+        /* ===================================== */
+        /* 3D ENVELOPE & PAPER ANIMATION STYLES  */
+        /* ===================================== */
+        .envelope-scene {
+            perspective: 1200px;
+            transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 300px;
+            height: 200px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+        }
+
+        @media (min-width: 640px) {
+            .envelope-wrapper {
+                width: 380px;
+                height: 250px;
+            }
+        }
+
+        .envelope-wrapper:hover:not(.open) {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        /* Bagian belakang amplop */
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #520f19, #36080f);
+            border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(232, 207, 160, 0.1);
+            border: 1px solid rgba(232, 207, 160, 0.25);
+            z-index: 1;
+        }
+
+        /* Kertas surat kecil di dalam amplop saat tertutup */
+        .letter-peek {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 10px;
+            height: 88%;
+            background: linear-gradient(180deg, #fdfaf4 0%, #f5ebda 100%);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            z-index: 2;
+            padding: 18px 20px;
+            transition: transform 0.75s cubic-bezier(0.34, 1.2, 0.64, 1) 0.25s, opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        /* Saat amplop terbuka, kertas meluncur keluar */
+        .envelope-wrapper.open .letter-peek {
+            transform: translateY(-130px);
+        }
+
+        /* Lipatan samping dan bawah amplop (bagian depan) */
+        .envelope-front {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            border-radius: 12px;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-front::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 150px solid #6b1420;
+            border-right: 150px solid #61121d;
+            border-top: 100px solid transparent;
+            border-bottom: 100px solid #59101a;
+            filter: drop-shadow(0 -2px 4px rgba(0,0,0,0.2));
+        }
+
+        @media (min-width: 640px) {
+            .envelope-front::before {
+                border-left: 190px solid #6b1420;
+                border-right: 190px solid #61121d;
+                border-top: 125px solid transparent;
+                border-bottom: 125px solid #59101a;
+            }
+        }
+
+        /* Tutup amplop (Flap) 3D */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 55%;
+            transform-origin: top center;
+            transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            transform-style: preserve-3d;
+        }
+
+        .flap-shape {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #7d1927 0%, #5c101b 100%);
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+            border-top: 1px solid rgba(232, 207, 160, 0.35);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.1);
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.35));
+        }
+
+        .envelope-wrapper.open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Segel lilin (Wax Seal) Emas */
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #f3e2be 0%, #d4af6a 55%, #9c7435 100%);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.6), inset 0 -2px 5px rgba(74, 14, 23, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .envelope-wrapper.open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -45%) scale(0.7);
+            pointer-events: none;
+        }
+
+        /* Full Letter Paper Modal / Expanded View */
+        .full-letter-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .full-letter-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .paper-sheet {
+            background: linear-gradient(160deg, #fdfaf4 0%, #f7efe0 60%, #f2e5ce 100%);
+            color: #3d1218;
+            box-shadow: 0 30px 70px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(197, 157, 95, 0.35);
+            transform: translateY(60px) scale(0.88);
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .full-letter-overlay.active .paper-sheet {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Garis tipis dekoratif di pinggir kertas */
+        .paper-border-inner {
+            border: 1px solid rgba(197, 157, 95, 0.38);
+        }
+
+        /* Subtle bounce hint */
+        @keyframes softBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-soft-bounce {
+            animation: softBounce 2.8s ease-in-out infinite;
+        }
+
+        /* Animasi partikel peluk / hati */
+        .hug-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: floatUp linear forwards;
+            filter: drop-shadow(0 0 8px rgba(232, 207, 160, 0.6));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            85% { opacity: 0.9; }
+            100% {
+                transform: translateY(-75vh) translateX(var(--drift)) scale(1.3) rotate(var(--rot));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-maroon-700 selection:text-cream-50 relative">
+
+    <!-- Canvas Background: Partikel Bintang Emas & Kembang Api Lembut -->
+    <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Soft ambient light orbs -->
+    <div class="fixed top-10 left-1/4 w-80 h-80 bg-gold-soft/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-10 right-1/4 w-96 h-96 bg-maroon-600/20 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. VIEW AMPLOP / KERTAS PESAN LIPAT        -->
+    <!-- ========================================== -->
+    <main id="envelopeScene" class="envelope-scene relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 py-12">
+        <!-- Judul Kecil Atas -->
+        <div class="text-center mb-10 sm:mb-12">
+            <p class="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-gold-soft/85 mb-2 font-medium">1 Januari 2027</p>
+            <h1 class="font-display text-3xl sm:text-4xl text-cream-50 font-medium tracking-wide drop-shadow-md">
+                Happy New Year, Babe
+            </h1>
+        </div>
+
+        <!-- Amplop 3D Interaktif -->
+        <div id="envelope" class="envelope-wrapper" role="button" tabindex="0" aria-label="Buka amplop pesan Tahun Baru">
+            <!-- Belakang Amplop -->
+            <div class="envelope-back"></div>
+
+            <!-- Kertas Surat di Dalam Amplop -->
+            <div class="letter-peek">
+                <span class="font-serif italic text-maroon-700/80 text-sm sm:text-base mt-1">For my favorite person...</span>
+                <div class="w-10 h-[1px] bg-gold-deep/50 my-2"></div>
+                <div class="w-3/4 h-1.5 bg-maroon-800/10 rounded-full mb-1.5"></div>
+                <div class="w-2/3 h-1.5 bg-maroon-800/10 rounded-full mb-1.5"></div>
+                <div class="w-4/5 h-1.5 bg-maroon-800/10 rounded-full"></div>
+            </div>
+
+            <!-- Bagian Depan Amplop -->
+            <div class="envelope-front"></div>
+
+            <!-- Tutup Atas Amplop (Flap) -->
+            <div class="envelope-flap">
+                <div class="flap-shape"></div>
+            </div>
+
+            <!-- Segel Lilin Emas -->
+            <div class="wax-seal">
+                <span class="text-maroon-900 text-xl leading-none drop-shadow-sm">🤍</span>
+            </div>
+        </div>
+
+        <!-- Tulisan Petunjuk Manis di Bawah Amplop -->
+        <p id="hintText" class="mt-10 sm:mt-12 text-cream-100/90 text-sm sm:text-base font-light tracking-wide animate-soft-bounce flex items-center gap-2">
+            <span>Klik amplop untuk membuka pesan 🤍</span>
+        </p>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- 2. VIEW KERTAS SURAT TERBUKA PENUH         -->
+    <!-- ========================================== -->
+    <div id="fullLetterOverlay" class="full-letter-overlay fixed inset-0 z-30 flex items-center justify-center p-4 sm:p-6 bg-maroon-950/70 backdrop-blur-sm overflow-y-auto">
+        <article class="paper-sheet w-full max-w-xl rounded-2xl p-3 sm:p-4 my-auto">
+            <div class="paper-border-inner rounded-xl px-6 py-8 sm:px-10 sm:py-11">
+                
+                <!-- Header Surat -->
+                <header class="text-center mb-7">
+                    <p class="text-[11px] uppercase tracking-[0.28em] text-gold-deep font-medium mb-2">
+                        ✦ Miles Apart, Close at Heart ✦
+                    </p>
+                    <h2 class="font-display text-2xl sm:text-3xl font-semibold text-maroon-800">
+                        Happy New Year, Babe
+                    </h2>
+                    <div class="w-14 h-[1px] bg-gold-deep/60 mx-auto mt-4"></div>
+                </header>
+
+                <!-- Isi Pesan Persis Sesuai Permintaan -->
+                <div class="space-y-5 font-serif text-[19px] sm:text-[21px] leading-[1.7] text-[#3d1218] font-medium">
+                    <p>
+                        happy new year, babe. tahun ini kita masih ldr, and honestly, I really wish I could celebrate it with you. makasih ya udah tetap stay, even when you're tired atau lagi susah buat ngobrol. I'm so proud of you. kamu udah survive satu tahun yang nggak selalu gampang, you kept going, dan masih nyempetin ada buat aku. maybe it feels like a small thing to you, tapi buat aku it means a lot. I see your effort, and I really appreciate you.
+                    </p>
+                    <p>
+                        my wish for you this year, semoga kamu selalu healthy and happy, dilindungi Tuhan, and may everything you're working on dilancarkan. kalau lagi capek, please remember you're not alone, walaupun aku jauh. I pray kita bisa terus saling jaga, and that we get to meet very soon. I love how we're still choosing each other. miss you so much 🤍
+                    </p>
+                </div>
+
+                <!-- Area Tombol Interaktif -->
+                <footer class="mt-9 pt-6 border-t border-gold-deep/30 flex flex-col items-center">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+                        <button id="hugBtn" class="w-full sm:w-auto px-7 py-3 rounded-full bg-gradient-to-r from-maroon-800 via-maroon-700 to-maroon-800 hover:from-maroon-700 hover:to-maroon-600 text-cream-50 text-sm font-medium tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center gap-2">
+                            <span>Kirim Peluk Jauh 🤍</span>
+                        </button>
+
+                        <button id="closeBtn" class="w-full sm:w-auto px-6 py-3 rounded-full border border-maroon-800/30 hover:border-maroon-800/60 bg-transparent hover:bg-maroon-800/5 text-maroon-800 text-sm font-medium transition-all duration-300 active:scale-95 cursor-pointer">
+                            Tutup Surat
+                        </button>
+                    </div>
+
+                    <!-- Pesan Konfirmasi Peluk Jauh -->
+                    <div id="hugMessage" class="mt-4 min-h-[26px] opacity-0 translate-y-2 transition-all duration-500 text-center">
+                        <p class="inline-block px-4 py-1 rounded-full bg-maroon-800/10 text-maroon-800 text-xs sm:text-sm font-medium">
+                            Virtual hug terkirim! Selalu semangat ya, aku di sini buat kamu ✨
+                        </p>
+                    </div>
+                </footer>
+
+            </div>
+        </article>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT: PARTIKEL & INTERAKSI AMPLOP    -->
+    <!-- ========================================== -->
+    <script>
+        /* ----------------------------------------
+         * 1. Animasi Partikel Emas & Kembang Api
+         * ---------------------------------------- */
+        const canvas = document.getElementById('skyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let stars = [];
+        let fireworks = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        function initStars() {
+            stars = [];
+            const starCount = Math.min(Math.floor((width * height) / 7500), 120);
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.6 + 0.4,
+                    alpha: Math.random(),
+                    twinkleSpeed: Math.random() * 0.018 + 0.005,
+                    driftY: Math.random() * 0.22 + 0.05,
+                    direction: Math.random() > 0.5 ? 1 : -1,
+                });
+            }
+        }
+
+        class Firework {
+            constructor(targetX, targetY) {
+                this.x = targetX || Math.random() * (width * 0.8) + width * 0.1;
+                this.y = height;
+                this.targetY = targetY || Math.random() * (height * 0.4) + height * 0.1;
+                this.speed = Math.random() * 2 + 3.2;
+                this.exploded = false;
+                this.color = Math.random() > 0.35 ? '232, 207, 160' : '253, 250, 244';
+            }
+
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.exploded = true;
+                    this.explode();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 1.8, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, 0.85)`;
+                ctx.fill();
+            }
+
+            explode() {
+                const count = 26 + Math.floor(Math.random() * 14);
+                for (let i = 0; i < count; i++) {
+                    const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.25;
+                    const speed = Math.random() * 2.1 + 0.6;
+                    particles.push({
+                        x: this.x,
+                        y: this.y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 0.9,
+                        decay: Math.random() * 0.012 + 0.008,
+                        size: Math.random() * 1.8 + 0.8,
+                        color: this.color
+                    });
+                }
+            }
+        }
+
+        function launchFirework(x, y) {
+            fireworks.push(new Firework(x, y));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+
+            // Bintang emas jatuh/berkelip perlahan
+            for (let s of stars) {
+                s.alpha += s.twinkleSpeed * s.direction;
+                if (s.alpha >= 1) { s.alpha = 1; s.direction = -1; }
+                if (s.alpha <= 0.15) { s.alpha = 0.15; s.direction = 1; }
+
+                s.y += s.driftY;
+                if (s.y > height + 5) {
+                    s.y = -5;
+                    s.x = Math.random() * width;
+                }
+
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(232, 207, 160, ${s.alpha * 0.85})`;
+                ctx.fill();
+            }
+
+            // Kembang api lembut sesekali
+            if (Math.random() < 0.01 && fireworks.length < 2) {
+                launchFirework();
+            }
+
+            for (let i = fireworks.length - 1; i >= 0; i--) {
+                fireworks[i].update();
+                fireworks[i].draw();
+                if (fireworks[i].exploded) fireworks.splice(i, 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.025;
+                p.vx *= 0.985;
+                p.vy *= 0.985;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${p.color}, ${p.alpha})`;
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        window.onload = function () {
+            animate();
+        };
+
+        /* ----------------------------------------
+         * 2. Interaksi Amplop 3D & Kertas Surat
+         * ---------------------------------------- */
+        const envelope = document.getElementById('envelope');
+        const hintText = document.getElementById('hintText');
+        const fullLetterOverlay = document.getElementById('fullLetterOverlay');
+        const closeBtn = document.getElementById('closeBtn');
+        const hugBtn = document.getElementById('hugBtn');
+        const hugMessage = document.getElementById('hugMessage');
+
+        let isOpening = false;
+
+        function openEnvelope() {
+            if (isOpening) return;
+            isOpening = true;
+
+            // 1. Buka tutup amplop & luncurkan kertas keluar
+            envelope.classList.add('open');
+            hintText.style.opacity = '0';
+
+            // Kembang api perayaan kecil
+            launchFirework(width * 0.3, height * 0.22);
+            setTimeout(() => launchFirework(width * 0.7, height * 0.25), 350);
+
+            // 2. Setelah kertas meluncur keluar, tampilkan surat penuh
+            setTimeout(() => {
+                fullLetterOverlay.classList.add('active');
+            }, 900);
+        }
+
+        function closeLetter() {
+            fullLetterOverlay.classList.remove('active');
+            hugMessage.classList.add('opacity-0', 'translate-y-2');
+
+            setTimeout(() => {
+                envelope.classList.remove('open');
+                hintText.style.opacity = '1';
+                isOpening = false;
+            }, 400);
+        }
+
+        envelope.addEventListener('click', openEnvelope);
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openEnvelope();
+            }
+        });
+
+        closeBtn.addEventListener('click', closeLetter);
+
+        /* ----------------------------------------
+         * 3. Animasi Tombol Kirim Peluk Jauh
+         * ---------------------------------------- */
+        function spawnHugParticles() {
+            const symbols = ['🤍', '✨', '❤️', '💛', '🤍', '✨'];
+            const rect = hugBtn.getBoundingClientRect();
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+
+            for (let i = 0; i < 20; i++) {
+                const el = document.createElement('span');
+                el.className = 'hug-particle select-none';
+                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+                const size = Math.random() * 14 + 14;
+                const spreadX = (Math.random() - 0.5) * 180;
+                const drift = (Math.random() - 0.5) * 140;
+                const rot = (Math.random() - 0.5) * 60;
+                const duration = Math.random() * 2 + 2.4;
+
+                el.style.left = `${originX + spreadX}px`;
+                el.style.top = `${originY}px`;
+                el.style.fontSize = `${size}px`;
+                el.style.setProperty('--drift', `${drift}px`);
+                el.style.setProperty('--rot', `${rot}deg`);
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${Math.random() * 0.3}s`;
+
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), (duration + 0.5) * 1000);
+            }
+        }
+
+        hugBtn.addEventListener('click', () => {
+            spawnHugParticles();
+            launchFirework(width * 0.5, height * 0.2);
+            hugMessage.classList.remove('opacity-0', 'translate-y-2');
+        });
+    </script>
+</body>
+</html>
